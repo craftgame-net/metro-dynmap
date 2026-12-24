@@ -1,0 +1,11 @@
+name: Metro-Dynmap
+version: '${version}'
+main: net.craftgame.metro.dynmap.MetroDynmapPlugin
+description: Draws Metro lines on the dynmap web map
+author: Egor Taranov
+website: https://github.com/craftgame-net/metro-dynmap
+api-version: '26.1'
+depend: [Metro, dynmap]
+
+libraries:
+    - org.jetbrains.kotlin:kotlin-stdlib:2.4.20

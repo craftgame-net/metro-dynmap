@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: metro-dynmap
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: metro-dynmap
+
+      # settings.gradle.kts builds the Metro API from this folder.
+      - uses: actions/checkout@v7
+        with:
+          repository: craftgame-net/metro
+          path: metro
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Set the release version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: echo "ORG_GRADLE_PROJECT_releaseVersion=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Metro-Dynmap
+          path: metro-dynmap/build/libs/Metro-Dynmap.jar
+          if-no-files-found: error
+
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          generate_release_notes: true
+          files: metro-dynmap/build/libs/Metro-Dynmap.jar

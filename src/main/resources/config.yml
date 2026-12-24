@@ -1,0 +1,16 @@
+# Restart the server after a change.
+
+# The name of the layer in the menu of the map.
+layer-name: Metro
+
+line:
+  # In pixels, at every zoom level.
+  width: 5
+  # From 0.0 (invisible) to 1.0 (solid).
+  opacity: 0.8
+  # Cuts off sharp corners: how many blocks before and after a corner. 0 keeps them sharp.
+  corner-cut: 20
+  # The y coordinate of all lines. On a tilted map, only lines at the height of the ground line up with it.
+  height: 64
+  # Blocks between lines that run on the same track. 0 draws them on top of each other.
+  gap: 10
